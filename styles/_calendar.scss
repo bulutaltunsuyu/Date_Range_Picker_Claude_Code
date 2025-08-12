@@ -1,0 +1,361 @@
+.date-range-picker {
+  position: absolute;
+  background: $calendar-bg;
+  border-radius: $calendar-border-radius;
+  box-shadow: $calendar-shadow;
+  z-index: $z-index-dropdown;
+  padding: $spacing-lg;
+  min-width: 660px;
+  display: none;
+  
+  &.active {
+    display: block;
+  }
+  
+  @include mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    overflow-y: auto;
+    padding: $spacing-md;
+  }
+}
+
+.drp-header {
+  @include flex-between;
+  margin-bottom: $spacing-lg;
+  
+  @include mobile {
+    position: sticky;
+    top: 0;
+    background: $calendar-bg;
+    z-index: 10;
+    padding: $spacing-md 0;
+    border-bottom: 1px solid $border-color;
+    margin-bottom: $spacing-md;
+  }
+}
+
+.drp-close {
+  @include button-reset;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  @include flex-center;
+  transition: $transition-base;
+  
+  &:hover {
+    background: $background-light;
+  }
+  
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  @include desktop {
+    display: none;
+  }
+}
+
+.drp-title {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $secondary-color;
+}
+
+.drp-preset-buttons {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  
+  @include mobile {
+    overflow-x: auto;
+    padding-bottom: $spacing-sm;
+    @include scrollbar;
+  }
+}
+
+.drp-preset-btn {
+  @include button-reset;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: 20px;
+  font-size: $font-size-sm;
+  color: $text-color;
+  transition: $transition-base;
+  white-space: nowrap;
+  
+  &:hover {
+    border-color: $secondary-color;
+    background: $background-light;
+  }
+  
+  &.active {
+    background: $secondary-color;
+    color: white;
+    border-color: $secondary-color;
+  }
+}
+
+.drp-calendars {
+  display: flex;
+  gap: $spacing-xl;
+  
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+}
+
+.drp-calendar {
+  flex: 1;
+}
+
+.drp-month-header {
+  @include flex-between;
+  margin-bottom: $spacing-md;
+}
+
+.drp-month-title {
+  font-size: $font-size-base;
+  font-weight: 600;
+  color: $secondary-color;
+}
+
+.drp-nav-buttons {
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.drp-nav-btn {
+  @include button-reset;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  @include flex-center;
+  transition: $transition-base;
+  
+  &:hover:not(:disabled) {
+    background: $background-light;
+  }
+  
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.drp-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: $spacing-sm;
+}
+
+.drp-weekday {
+  @include calendar-day-size;
+  @include flex-center;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: $text-light;
+  text-transform: uppercase;
+}
+
+.drp-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.drp-day {
+  @include button-reset;
+  @include calendar-day-size;
+  @include flex-center;
+  font-size: $font-size-sm;
+  color: $secondary-color;
+  border-radius: 50%;
+  position: relative;
+  transition: $transition-fast;
+  
+  &:hover:not(.disabled):not(.selected) {
+    background: $background-hover;
+  }
+  
+  &.other-month {
+    color: $text-light;
+    opacity: 0.5;
+  }
+  
+  &.disabled {
+    color: $disabled-color;
+    cursor: not-allowed;
+    
+    &:hover {
+      background: transparent;
+    }
+  }
+  
+  &.today {
+    font-weight: 600;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: $primary-color;
+    }
+  }
+  
+  &.selected {
+    background: $selection-edge !important;
+    color: $selection-text-white !important;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+    
+    &:hover {
+      background: $primary-hover !important;
+      transform: scale(1.05);
+    }
+    
+    &.selected-start {
+      background: $selection-edge !important;
+    }
+    
+    &.selected-end {
+      background: $selection-edge !important;
+    }
+  }
+  
+  &.in-range {
+    background: $selection-range;
+    color: $secondary-color;
+    border-radius: 0;
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: $selection-range;
+      z-index: -1;
+    }
+    
+    &:hover:not(.selected) {
+      background: darken($selection-range, 8%);
+      transform: scale(1.05);
+    }
+    
+    &.start-date {
+      border-radius: 50% 0 0 50%;
+      
+      &::before {
+        left: 50%;
+        border-radius: 0;
+      }
+    }
+    
+    &.end-date {
+      border-radius: 0 50% 50% 0;
+      
+      &::before {
+        right: 50%;
+        border-radius: 0;
+      }
+    }
+    
+    &.start-date.end-date {
+      border-radius: 50%;
+      
+      &::before {
+        display: none;
+      }
+    }
+    
+    &.selected {
+      z-index: 3;
+    }
+  }
+  
+  &.hover-range {
+    background: $selection-hover;
+    color: $secondary-color;
+    border-radius: 50%;
+    
+    &:hover {
+      background: darken($selection-hover, 5%);
+      transform: scale(1.05);
+    }
+  }
+}
+
+.drp-footer {
+  @include flex-between;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-lg;
+  border-top: 1px solid $border-color;
+  
+  @include mobile {
+    position: sticky;
+    bottom: 0;
+    background: $calendar-bg;
+    padding: $spacing-md;
+    margin: 0 (-$spacing-md);
+    border-top: 1px solid $border-color;
+  }
+}
+
+.drp-clear-btn {
+  @include button-reset;
+  font-size: $font-size-sm;
+  color: $text-color;
+  text-decoration: underline;
+  transition: $transition-base;
+  
+  &:hover {
+    color: $secondary-color;
+  }
+}
+
+.drp-apply-btn {
+  @include button-reset;
+  background: $secondary-color;
+  color: white;
+  padding: $spacing-sm $spacing-lg;
+  border-radius: 8px;
+  font-size: $font-size-base;
+  font-weight: 600;
+  transition: $transition-base;
+  
+  &:hover {
+    background: darken($secondary-color, 10%);
+    transform: translateY(-1px);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+    }
+  }
+}

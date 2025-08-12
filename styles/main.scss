@@ -1,0 +1,128 @@
+@import 'variables';
+@import 'mixins';
+@import 'calendar';
+@import 'responsive';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family;
+  color: $secondary-color;
+  line-height: 1.5;
+  margin: 0;
+  padding: 20px 0;
+  background: #fafafa;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: $secondary-color;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: $secondary-color;
+}
+
+p {
+  color: $text-color;
+  margin: 0 0 16px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+  
+  label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $secondary-color;
+    margin-bottom: 8px;
+  }
+}
+
+.date-range-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.date-range-input {
+  width: 100%;
+  padding: 12px 40px 12px 16px;
+  font-size: $font-size-base;
+  font-family: $font-family;
+  color: $secondary-color;
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: $transition-base;
+  
+  &::placeholder {
+    color: $text-light;
+  }
+  
+  &:hover {
+    border-color: darken($border-color, 10%);
+  }
+  
+  &:focus,
+  &.active {
+    border-color: $secondary-color;
+    box-shadow: 0 0 0 1px $secondary-color;
+  }
+  
+  @include mobile {
+    font-size: $font-size-base;
+    padding: 14px 40px 14px 16px;
+  }
+}
+
+.calendar-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: $text-color;
+  pointer-events: none;
+}
+
+#selectedDates {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid $border-color;
+  
+  p {
+    margin: 0 0 8px;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    strong {
+      font-weight: 600;
+      color: $secondary-color;
+    }
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media print {
+  .date-range-picker,
+  .date-range-picker-overlay {
+    display: none !important;
+  }
+}

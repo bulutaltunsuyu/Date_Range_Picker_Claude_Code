@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DateRangePicker Demo</title>
+    <link rel="stylesheet" href="assets/bootstrap-grid.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h1>DateRangePicker Demo</h1>
+                <p>Airbnb tarzı tarih aralığı seçici</p>
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-lg-6 col-md-8 col-12">
+                <div class="form-group">
+                    <label for="dateRange">Giriş - Çıkış Tarihleri</label>
+                    <div class="date-range-wrapper">
+                        <input type="text" 
+                               id="dateRange" 
+                               class="date-range-input" 
+                               placeholder="Tarih ekleyin" 
+                               readonly>
+                        <svg class="calendar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <input type="hidden" id="startDate" name="startDate">
+                    <input type="hidden" id="endDate" name="endDate">
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3>Seçilen Tarihler</h3>
+                <div id="selectedDates">
+                    <p>Henüz tarih seçilmedi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="daterangepicker.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateRangePicker = new DateRangePicker('#dateRange', {
+                language: 'tr',
+                minDate: new Date(),
+                maxDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
+                onSelect: function(startDate, endDate) {
+                    document.getElementById('startDate').value = startDate ? startDate.toISOString() : '';
+                    document.getElementById('endDate').value = endDate ? endDate.toISOString() : '';
+                    
+                    const selectedDatesDiv = document.getElementById('selectedDates');
+                    if (startDate && endDate) {
+                        selectedDatesDiv.innerHTML = `
+                            <p><strong>Giriş:</strong> ${startDate.toLocaleDateString('tr-TR')}</p>
+                            <p><strong>Çıkış:</strong> ${endDate.toLocaleDateString('tr-TR')}</p>
+                            <p><strong>Toplam:</strong> ${Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24))} gece</p>
+                        `;
+                    } else if (startDate) {
+                        selectedDatesDiv.innerHTML = `<p>Çıkış tarihi seçin...</p>`;
+                    } else {
+                        selectedDatesDiv.innerHTML = `<p>Henüz tarih seçilmedi</p>`;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

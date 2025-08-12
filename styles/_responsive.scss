@@ -1,0 +1,125 @@
+@include mobile {
+  .date-range-picker-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: $z-index-overlay;
+    display: none;
+    
+    &.active {
+      display: block;
+    }
+  }
+  
+  .date-range-picker {
+    animation: slideUp 0.3s ease;
+  }
+  
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  
+  .drp-calendars {
+    padding-bottom: 80px;
+  }
+  
+  .drp-month-header {
+    padding: $spacing-sm 0;
+  }
+  
+  .drp-day {
+    font-size: $font-size-base;
+  }
+}
+
+@include tablet {
+  .date-range-picker {
+    min-width: 580px;
+  }
+  
+  .drp-calendars {
+    gap: $spacing-lg;
+  }
+}
+
+@include desktop {
+  .date-range-picker {
+    &.position-top {
+      bottom: 100%;
+      margin-bottom: $spacing-sm;
+    }
+    
+    &.position-bottom {
+      top: 100%;
+      margin-top: $spacing-sm;
+    }
+    
+    &.position-left {
+      right: 0;
+    }
+    
+    &.position-right {
+      left: 0;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .drp-day {
+    width: 40px;
+    height: 38px;
+    font-size: $font-size-sm;
+  }
+  
+  .drp-weekday {
+    width: 40px;
+    height: 38px;
+    font-size: 11px;
+  }
+  
+  .drp-calendars {
+    gap: $spacing-md;
+  }
+}
+
+@media (min-width: 1400px) {
+  .date-range-picker {
+    min-width: 720px;
+  }
+  
+  .drp-calendars {
+    gap: 48px;
+  }
+  
+  .drp-day {
+    width: 48px;
+    height: 44px;
+  }
+  
+  .drp-weekday {
+    width: 48px;
+    height: 44px;
+  }
+}
+
+@media (hover: hover) {
+  .drp-day:not(.disabled):not(.selected):hover {
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
