@@ -75,19 +75,21 @@ class DateRangePicker {
         this.updateInput();
         
         window.addEventListener('resize', () => {
+            const wasMobile = this.isMobile;
             this.isMobile = window.innerWidth < 768;
-            if (this.isOpen) {
+            
+            // If switching between mobile and desktop while open
+            if (this.isOpen && wasMobile !== this.isMobile) {
+                this.hide();
+                setTimeout(() => this.show(), 100);
+            } else if (this.isOpen) {
                 this.position();
             }
         });
     }
 
     createPicker() {
-        if (this.isMobile) {
-            this.overlay = document.createElement('div');
-            this.overlay.className = 'date-range-picker-overlay';
-            document.body.appendChild(this.overlay);
-        }
+        // No overlay needed anymore
 
         this.picker = document.createElement('div');
         this.picker.className = 'date-range-picker';
@@ -239,6 +241,13 @@ class DateRangePicker {
         if (this.options.minDate && date < this.options.minDate) return true;
         if (this.options.maxDate && date > this.options.maxDate) return true;
         
+        // If start date is selected but not end date, disable dates before start date
+        if (this.selectedStartDate && !this.selectedEndDate) {
+            const dateTime = date.getTime();
+            const startTime = this.selectedStartDate.getTime();
+            if (dateTime < startTime) return true;
+        }
+        
         return false;
     }
 
@@ -360,9 +369,13 @@ class DateRangePicker {
                 if (this.selectedStartDate && !this.selectedEndDate) {
                     const hoveredDate = new Date(e.target.dataset.date);
                     hoveredDate.setHours(0, 0, 0, 0);
-                    if (this.hoveredDate?.getTime() !== hoveredDate.getTime()) {
-                        this.hoveredDate = hoveredDate;
-                        this.renderCalendars();
+                    
+                    // Only show hover effect for dates after start date
+                    if (hoveredDate.getTime() >= this.selectedStartDate.getTime()) {
+                        if (this.hoveredDate?.getTime() !== hoveredDate.getTime()) {
+                            this.hoveredDate = hoveredDate;
+                            this.renderCalendars();
+                        }
                     }
                 }
             }
@@ -375,9 +388,6 @@ class DateRangePicker {
             }
         });
         
-        if (this.overlay) {
-            this.overlay.addEventListener('click', () => this.hide());
-        }
         
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && this.isOpen) {
@@ -397,15 +407,13 @@ class DateRangePicker {
             this.updateInput();
         } else {
             // Second click - select end date
+            // Don't allow selecting dates before start date
             if (date.getTime() < this.selectedStartDate.getTime()) {
-                // If clicked date is before start date, swap them
-                this.selectedEndDate = new Date(this.selectedStartDate);
-                this.selectedStartDate = new Date(date);
-            } else {
-                // Normal case - set as end date
-                this.selectedEndDate = new Date(date);
+                return; // Simply ignore the click
             }
             
+            // Normal case - set as end date
+            this.selectedEndDate = new Date(date);
             this.hoveredDate = null;
             this.updateInput();
             
@@ -488,10 +496,6 @@ class DateRangePicker {
         this.element.classList.add('active');
         this.picker.classList.add('active');
         
-        if (this.overlay) {
-            this.overlay.classList.add('active');
-        }
-        
         this.position();
         this.renderCalendars();
     }
@@ -502,10 +506,6 @@ class DateRangePicker {
         this.isOpen = false;
         this.element.classList.remove('active');
         this.picker.classList.remove('active');
-        
-        if (this.overlay) {
-            this.overlay.classList.remove('active');
-        }
     }
 
     position() {
@@ -588,9 +588,6 @@ class DateRangePicker {
 
     destroy() {
         this.picker.remove();
-        if (this.overlay) {
-            this.overlay.remove();
-        }
         this.element.classList.remove('active');
     }
 }

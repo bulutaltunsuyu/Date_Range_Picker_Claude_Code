@@ -1,19 +1,4 @@
 @include mobile {
-  .date-range-picker-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: $z-index-overlay;
-    display: none;
-    
-    &.active {
-      display: block;
-    }
-  }
-  
   .date-range-picker {
     animation: slideUp 0.3s ease;
   }

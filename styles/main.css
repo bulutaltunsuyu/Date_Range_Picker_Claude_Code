@@ -107,7 +107,7 @@
     border-radius: 3px;
   }
   .drp-preset-buttons::-webkit-scrollbar-thumb:hover {
-    background: #d2d2d2;
+    background: rgb(209.5, 209.5, 209.5);
   }
 }
 
@@ -340,7 +340,7 @@
   z-index: -1;
 }
 .drp-day.in-range:not(.selected):hover {
-  background: gainsboro;
+  background: rgb(219.6, 219.6, 219.6);
   transform: scale(1.05);
 }
 .drp-day.in-range:not(.selected).start-date {
@@ -369,7 +369,7 @@
   border-radius: 50%;
 }
 .drp-day.hover-range:hover {
-  background: #d9d9d9;
+  background: rgb(217.25, 217.25, 217.25);
   transform: scale(1.05);
 }
 
@@ -434,7 +434,7 @@
   outline: none;
 }
 .drp-apply-btn:hover {
-  background: #090909;
+  background: rgb(8.5, 8.5, 8.5);
   transform: translateY(-1px);
 }
 .drp-apply-btn:disabled {
@@ -446,19 +446,6 @@
 }
 
 @media (max-width: 767px) {
-  .date-range-picker-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1040;
-    display: none;
-  }
-  .date-range-picker-overlay.active {
-    display: block;
-  }
   .date-range-picker {
     animation: slideUp 0.3s ease;
   }
@@ -608,14 +595,11 @@ p {
   cursor: pointer;
   transition: all 0.2s ease;
 }
-.date-range-input::-moz-placeholder {
-  color: #717171;
-}
 .date-range-input::placeholder {
   color: #717171;
 }
 .date-range-input:hover {
-  border-color: #d2d2d2;
+  border-color: rgb(209.5, 209.5, 209.5);
 }
 .date-range-input:focus, .date-range-input.active {
   border-color: #222222;
@@ -661,8 +645,9 @@ p {
 }
 
 @media print {
-  .date-range-picker,
-  .date-range-picker-overlay {
+  .date-range-picker {
     display: none !important;
   }
-}/*# sourceMappingURL=main.css.map */
+}
+
+/*# sourceMappingURL=main.css.map */
