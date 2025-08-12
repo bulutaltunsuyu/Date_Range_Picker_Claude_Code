@@ -226,7 +226,8 @@
     color: $selection-text-white !important;
     font-weight: 600;
     position: relative;
-    z-index: 2;
+ 
+    border-radius: 50% !important;
     
     &:hover {
       background: $primary-hover !important;
@@ -235,10 +236,40 @@
     
     &.selected-start {
       background: $selection-edge !important;
+      
+      &.in-range {
+        border-radius: 50% !important;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 50%;
+          right: -50%;
+          bottom: 0;
+          background: $selection-range;
+          z-index: -1;
+        }
+      }
     }
     
     &.selected-end {
       background: $selection-edge !important;
+      
+      &.in-range {
+        border-radius: 50% !important;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -50%;
+          right: 50%;
+          bottom: 0;
+          background: $selection-range;
+          z-index: -1;
+        }
+      }
     }
   }
   
@@ -248,50 +279,48 @@
     border-radius: 0;
     position: relative;
     
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: $selection-range;
-      z-index: -1;
-    }
-    
-    &:hover:not(.selected) {
-      background: darken($selection-range, 8%);
-      transform: scale(1.05);
-    }
-    
-    &.start-date {
-      border-radius: 50% 0 0 50%;
-      
+    &:not(.selected) {
       &::before {
-        left: 50%;
-        border-radius: 0;
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: $selection-range;
+        z-index: -1;
       }
-    }
-    
-    &.end-date {
-      border-radius: 0 50% 50% 0;
       
-      &::before {
-        right: 50%;
-        border-radius: 0;
+      &:hover {
+        background: darken($selection-range, 8%);
+        transform: scale(1.05);
       }
-    }
-    
-    &.start-date.end-date {
-      border-radius: 50%;
       
-      &::before {
-        display: none;
+      &.start-date {
+        border-radius: 50% 0 0 50%;
+        
+        &::before {
+          left: 50%;
+          border-radius: 0;
+        }
       }
-    }
-    
-    &.selected {
-      z-index: 3;
+      
+      &.end-date {
+        border-radius: 0 50% 50% 0;
+        
+        &::before {
+          right: 50%;
+          border-radius: 0;
+        }
+      }
+      
+      &.start-date.end-date {
+        border-radius: 50%;
+        
+        &::before {
+          display: none;
+        }
+      }
     }
   }
   
